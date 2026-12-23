@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplikasi Point of Sales PT. LAUW untuk toko klontong." />
+  <title>LAUW POS — PT. LAUW</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div><strong>LAUW POS</strong><small>PT. LAUW • RETAIL SYSTEM</small></div>
+      </div>
+      <div class="store-chip"><span class="status-dot"></span> Toko Klontong Utama</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="kasir"><span>▣</span> Kasir</button>
+        <button class="nav-link" data-page="produk"><span>◫</span> Produk</button>
+        <button class="nav-link" data-page="stok"><span>▤</span> Stok Barang</button>
+        <button class="nav-link" data-page="transaksi"><span>↔</span> Transaksi</button>
+        <button class="nav-link" data-page="laporan"><span>▥</span> Laporan</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-card"><div class="avatar">AD</div><div><b>Admin Toko</b><small>Administrator</small></div><span class="online-dot"></span></div>
+        <small class="sidebar-foot">Versi 1.0.0 • Demo lokal</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div><span class="eyebrow">SISTEM POINT OF SALES</span><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="date-label" id="todayLabel"></span><div class="top-avatar">AD</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><h2>Selamat datang, Admin!</h2><p>Pantau aktivitas toko klontong PT. LAUW hari ini.</p></div><button class="btn btn-primary" data-go="kasir">＋ Transaksi Baru</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Penjualan Hari Ini</span><span class="stat-icon purple">Rp</span></div><strong id="statSales">Rp0</strong><small class="muted">Total transaksi berhasil</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Jumlah Transaksi</span><span class="stat-icon blue">↔</span></div><strong id="statTransactions">0</strong><small class="muted">Transaksi hari ini</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Produk Terdaftar</span><span class="stat-icon green">◫</span></div><strong id="statProducts">0</strong><small class="muted">SKU aktif</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Stok Menipis</span><span class="stat-icon orange">!</span></div><strong id="statLowStock">0</strong><small class="muted">Perlu segera ditambah</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Transaksi Terbaru</h3><p>Aktivitas penjualan terakhir</p></div><button class="text-btn" data-go="transaksi">Lihat semua →</button></div><div class="table-wrap"><table><thead><tr><th>No. Transaksi</th><th>Waktu</th><th>Item</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentTransactions"></tbody></table></div></article>
+          <article class="panel quick-panel"><div class="panel-head"><div><h3>Akses Cepat</h3><p>Menu operasional toko</p></div></div><button class="quick-link" data-go="kasir"><span class="quick-icon purple">▣</span><span><b>Buka Kasir</b><small>Catat penjualan baru</small></span><i>→</i></button><button class="quick-link" data-go="produk"><span class="quick-icon blue">◫</span><span><b>Kelola Produk</b><small>Tambah atau ubah produk</small></span><i>→</i></button><button class="quick-link" data-go="laporan"><span class="quick-icon green">▥</span><span><b>Lihat Laporan</b><small>Ringkasan penjualan</small></span><i>→</i></button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-kasir">
+        <div class="section-intro"><div><h2>Kasir / Penjualan</h2><p>Pilih produk, masukkan jumlah, lalu selesaikan pembayaran.</p></div><span class="pill">Mode demo</span></div>
+        <div class="pos-layout">
+          <div class="panel product-picker"><div class="toolbar"><input id="productSearch" type="search" placeholder="Cari nama atau kode produk..." /><select id="categoryFilter"><option value="">Semua kategori</option></select></div><div class="product-grid" id="posProducts"></div></div>
+          <aside class="panel cart-panel"><div class="panel-head"><div><h3>Keranjang</h3><p id="cartCount">0 item</p></div><button class="text-btn" id="clearCart">Kosongkan</button></div><div class="cart-items" id="cartItems"><div class="empty-state">Belum ada produk dipilih.</div></div><div class="cart-summary"><div><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div><div><span>Diskon</span><b>Rp0</b></div><div class="total-line"><span>Total</span><strong id="cartTotal">Rp0</strong></div><label class="field-label" for="paymentMethod">Metode pembayaran</label><select id="paymentMethod"><option>Tunai</option><option>QRIS</option><option>Transfer</option><option>Debit</option></select><button class="btn btn-primary full" id="checkoutBtn">Bayar Sekarang</button></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-produk">
+        <div class="section-intro"><div><h2>Manajemen Produk</h2><p>Kelola katalog barang yang dijual di toko.</p></div><button class="btn btn-primary" id="addProductBtn">＋ Tambah Produk</button></div>
+        <div class="panel"><div class="toolbar"><input id="inventorySearch" type="search" placeholder="Cari produk..." /><span class="muted" id="productCountLabel"></span></div><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-stok">
+        <div class="section-intro"><div><h2>Stok Barang</h2><p>Pantau persediaan dan identifikasi barang yang perlu di-restock.</p></div><button class="btn btn-primary" id="stockRefresh">↻ Perbarui Tampilan</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span class="muted">Total unit stok</span><strong id="stockUnits">0</strong></article><article class="stat-card"><span class="muted">Stok aman</span><strong id="stockSafe">0</strong></article><article class="stat-card"><span class="muted">Stok menipis (≤ 5)</span><strong id="stockCritical">0</strong></article></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Produk</th><th>Kategori</th><th>Stok tersedia</th><th>Status</th><th>Penyesuaian</th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-transaksi">
+        <div class="section-intro"><div><h2>Riwayat Transaksi</h2><p>Daftar transaksi yang telah tersimpan di perangkat ini.</p></div><button class="btn btn-outline" id="exportTransactions">↓ Export CSV</button></div>
+        <div class="panel"><div class="toolbar"><input id="transactionSearch" type="search" placeholder="Cari nomor transaksi..." /></div><div class="table-wrap"><table><thead><tr><th>No. Transaksi</th><th>Tanggal & Waktu</th><th>Jumlah Item</th><th>Pembayaran</th><th>Total</th><th>Status</th></tr></thead><tbody id="transactionsTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-laporan">
+        <div class="section-intro"><div><h2>Laporan Penjualan</h2><p>Ringkasan performa penjualan berdasarkan transaksi tersimpan.</p></div><button class="btn btn-outline" id="exportReport">↓ Export CSV</button></div>
+        <div class="stats-grid"><article class="stat-card"><span class="muted">Total omzet</span><strong id="reportRevenue">Rp0</strong></article><article class="stat-card"><span class="muted">Transaksi</span><strong id="reportCount">0</strong></article><article class="stat-card"><span class="muted">Rata-rata transaksi</span><strong id="reportAverage">Rp0</strong></article><article class="stat-card"><span class="muted">Produk terjual</span><strong id="reportItems">0</strong></article></div>
+        <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Penjualan 7 Hari Terakhir</h3><p>Grafik sederhana berdasarkan tanggal transaksi</p></div></div><div class="chart" id="salesChart"></div></article><article class="panel"><div class="panel-head"><div><h3>Produk Terlaris</h3><p>Berdasarkan jumlah unit terjual</p></div></div><div id="topProducts" class="top-products"></div></article></div>
+      </section>
+      <footer class="footer">© <span id="year"></span> PT. LAUW · Aplikasi POS Toko Klontong · Data tersimpan lokal pada browser.</footer>
+    </main>
+  </div>
+
+  <dialog id="productDialog" class="modal">
+    <form id="productForm" method="dialog">
+      <div class="modal-head"><div><h3 id="productDialogTitle">Tambah Produk</h3><p>Lengkapi informasi produk.</p></div><button type="button" class="icon-btn" id="closeProductDialog">×</button></div>
+      <input type="hidden" id="editProductId" />
+      <label>Nama produk<input id="formProductName" required maxlength="60" placeholder="Contoh: Gula Pasir 1 kg" /></label>
+      <div class="form-row"><label>Kode produk<input id="formProductCode" required maxlength="20" placeholder="PRD-010" /></label><label>Kategori<input id="formProductCategory" required maxlength="30" placeholder="Sembako" /></label></div>
+      <div class="form-row"><label>Harga jual (Rp)<input id="formProductPrice" type="number" required min="1" /></label><label>Stok awal<input id="formProductStock" type="number" required min="0" /></label></div>
+      <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelProduct">Batal</button><button type="submit" class="btn btn-primary">Simpan Produk</button></div>
+    </form>
+  </dialog>
+  <dialog id="receiptDialog" class="modal receipt-modal"><div id="receiptContent"></div><div class="modal-actions"><button class="btn btn-outline" id="closeReceipt">Tutup</button><button class="btn btn-primary" id="printReceipt">Cetak Struk</button></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
